@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pre-designed Icon Integration</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Load Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        /* Define the primary font */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f7f9fb;
+        }
+
+        /* Custom styling for the icon cards */
+        .icon-card {
+            transition: all 0.2s ease-in-out;
+            cursor: pointer;
+        }
+
+        .icon-card:hover {
+            transform: translateY(-4px) scale(1.02);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            background-color: #ffffff;
+            border-color: #3b82f6;
+            /* Blue-500 */
+        }
+
+        /* Style for the icons themselves */
+        .icon-card svg {
+            color: #1e3a8a;
+            /* Dark Blue-800 */
+            transition: color 0.2s;
+        }
+
+        .icon-card:hover svg {
+            color: #3b82f6;
+            /* Primary Blue-500 */
+        }
+    </style>
+</head>
+
+<body class="min-h-screen flex flex-col antialiased">
+
+    <!-- Header -->
+    <header class="bg-white shadow-md">
+        <div class="max-w-7xl mx-auto py-4 px-4 sm:px-6 lg:px-8">
+            <h1 class="text-3xl font-extrabold text-gray-900 flex items-center">
+                <i data-lucide="layout-grid" class="w-8 h-8 mr-2 text-blue-600"></i>
+                Design Asset Showcase
+            </h1>
+            <p class="text-sm text-gray-500 mt-1">A simple, responsive structure demonstrating icon integration.</p>
+        </div>
+    </header>
+
+    <!-- Main Content: Icon Grid -->
+    <main class="flex-grow p-4 sm:p-8">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="text-2xl font-semibold mb-6 text-gray-800 border-b pb-2">Integrated Icons (Lucide)</h2>
+
+            <!-- Icon Display Grid -->
+            <div id="icon-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-6">
+
+                <!-- Icon Card Template -->
+                <div
+                    class="icon-card bg-white border border-gray-200 rounded-xl p-6 flex flex-col items-center justify-center text-center shadow-lg">
+                    <!-- Icon is rendered here by Lucide JS -->
+                    <i data-lucide="activity" class="w-12 h-12 mb-3"></i>
+                    <p class="text-sm font-medium text-gray-700">Activity</p>
+                </div>
+
+                <div
+                    class="icon-card bg-white border border-gray-200 rounded-xl p-6 flex flex-col items-center justify-center text-center shadow-lg">
+                    <i data-lucide="zap" class="w-12 h-12 mb-3"></i>
+                    <p class="text-sm font-medium text-gray-700">Zap</p>
+                </div>
+
+                <div
+                    class="icon-card bg-white border border-gray-200 rounded-xl p-6 flex flex-col items-center justify-center text-center shadow-lg">
+                    <i data-lucide="cloud" class="w-12 h-12 mb-3"></i>
+                    <p class="text-sm font-medium text-gray-700">Cloud</p>
+                </div>
+
+                <div
+                    class="icon-card bg-white border border-gray-200 rounded-xl p-6 flex flex-col items-center justify-center text-center shadow-lg">
+                    <i data-lucide="globe" class="w-12 h-12 mb-3"></i>
+                    <p class="text-sm font-medium text-gray-700">Globe</p>
+                </div>
+
+                <div
+                    class="icon-card bg-white border border-gray-200 rounded-xl p-6 flex flex-col items-center justify-center text-center shadow-lg">
+                    <i data-lucide="bell" class="w-12 h-12 mb-3"></i>
+                    <p class="text-sm font-medium text-gray-700">Bell</p>
+                </div>
+
+                <div
+                    class="icon-card bg-white border border-gray-200 rounded-xl p-6 flex flex-col items-center justify-center text-center shadow-lg">
+                    <i data-lucide="feather" class="w-12 h-12 mb-3"></i>
+                    <p class="text-sm font-medium text-gray-700">Feather</p>
+                </div>
+
+                <div
+                    class="icon-card bg-white border border-gray-200 rounded-xl p-6 flex flex-col items-center justify-center text-center shadow-lg">
+                    <i data-lucide="camera" class="w-12 h-12 mb-3"></i>
+                    <p class="text-sm font-medium text-gray-700">Camera</p>
+                </div>
+
+                <div
+                    class="icon-card bg-white border border-gray-200 rounded-xl p-6 flex flex-col items-center justify-center text-center shadow-lg">
+                    <i data-lucide="code" class="w-12 h-12 mb-3"></i>
+                    <p class="text-sm font-medium text-gray-700">Code</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-100 mt-8 border-t border-gray-200">
+        <div class="max-w-7xl mx-auto py-4 px-4 sm:px-6 lg:px-8 text-center text-sm text-gray-500">
+            Icon Integration Example &copy; 2024. Icons powered by Lucide.
+        </div>
+    </footer>
+
+    <script>
+        // JS Logic to transform the <i> tags into SVG icons.
+        // This is necessary for the Lucide CDN to work.
+
+        /**
+         * The lucide.createIcons() function looks for elements with the 
+         * 'data-lucide' attribute and replaces them with the actual SVG icon.
+         */
+        window.onload = function () {
+            lucide.createIcons();
+            console.log("Lucide icons initialized and rendered successfully.");
+        };
+
+        // You could also add dynamic interactivity here, for example:
+        document.querySelectorAll('.icon-card').forEach(card => {
+            card.addEventListener('click', () => {
+                const iconName = card.querySelector('p').textContent;
+                // In a real app, you might copy the icon code or trigger an action
+                console.log(`Clicked on the ${iconName} icon!`);
+            });
+        });
+    </script>
+</body>
+
+</html>
